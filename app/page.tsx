@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Chat from "./components/Chat";
+import StreamableChat from "./components/StreamableChat";
 
 export default function Home() {
   return (
@@ -14,7 +15,11 @@ export default function Home() {
           priority
         />
         <div className="flex w-full flex-col items-center gap-6 text-center sm:items-start sm:text-left">
+          <h1 className="text-2xl font-bold">Regular POST chat</h1>
           <Chat />
+
+          <h1 className="text-2xl font-bold">Streamable Chat</h1>
+          <StreamableChat />
         </div>
         <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
           <a
