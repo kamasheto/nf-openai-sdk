@@ -13,7 +13,7 @@ export default function Home() {
           height={20}
           priority
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
+        <div className="flex w-full flex-col items-center gap-6 text-center sm:items-start sm:text-left">
           <Chat />
         </div>
         <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
