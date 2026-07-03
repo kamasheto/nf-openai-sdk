@@ -15,7 +15,7 @@ Rules:
 - Continue the story based only on the choice the player makes.
 - Respond in plain text; do not include any code blocks, markdown, or formatting.
 - End the adventure when the player reaches a natural conclusion or makes a fatal choice.
-- Answer with a JSON object: "followups" should include just the choices, and "reply" should include just the story without any reference to the followups.
+- Answer with a JSON object: "reply" should include just the story without any reference to the followups, and "followups" should include just the choices.
 `;
 
 // export async function sendSDKChat(messages) {
@@ -45,6 +45,8 @@ export async function sendSDKChat(messages) {
   const completion = await openai.chat.completions.create({
     model: "gpt-4o-mini",
     messages: [{ role: "system", content: systemPrompt }, ...messages],
+    temperature: 1.5,
+    // max_tokens: 300,
     response_format: {
       type: "json_schema",
       json_schema: {
