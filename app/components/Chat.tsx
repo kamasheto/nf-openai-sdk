@@ -1,13 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { sendChat } from "../actions";
+import { sendSDKChat, TReply } from "../actions";
 import styles from "./Chat.module.css";
+import { ChatCompletionMessageParam } from "openai/resources";
 
-type ChatMessage = {
-  role: string;
-  content: string;
-};
+type ChatMessage = ChatCompletionMessageParam
 
 export default function Chat() {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
@@ -19,11 +17,13 @@ export default function Chat() {
       return;
     }
 
-    const updatedMessages = [...messages, { role: "user", content: input }];
+    const newMessage: ChatMessage = { role: "user", content: input };
+    const updatedMessages = [...messages, newMessage];
     setMessages(updatedMessages);
     setInput("");
 
-    const assistantMessage = await sendChat(updatedMessages);
+    const assistantMessage : TReply = await sendSDKChat(updatedMessages);
+    console.log(`Our response is: ${JSON.stringify(assistantMessage)}`);
     setMessages([...updatedMessages, assistantMessage]);
   }
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { streamChat } from "../actions";
+import { streamSDKChat } from "../actions";
 import styles from "./Chat.module.css";
 
 type ChatMessage = {
@@ -23,7 +23,7 @@ export default function StreamableChat() {
     setMessages(updatedMessages);
     setInput("");
 
-    const stream = await streamChat(updatedMessages);
+    const stream = await streamSDKChat(updatedMessages);
     const reader = stream.getReader();
     let assistantText = "";
 
