@@ -107,3 +107,14 @@
     flex-direction: column;
   }
 }
+
+button.followupButton {
+    border: 0;
+    border-radius: 0.5rem;
+    background: var(--foreground);
+    color: var(--background);
+    cursor: pointer;
+    font: inherit;
+    font-weight: 700;
+    padding: 0.75rem 1rem;
+}
